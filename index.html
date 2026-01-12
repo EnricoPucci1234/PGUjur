@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Образовательная платформа ПГУ</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo"></div>
+            <div class="header-title">
+                <h1>Образовательная платформа</h1>
+                <p>ПГУ</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-button" onclick="showSection('main')">Главная</button>
+        <button class="nav-button" onclick="showSection('parents')">Преподавателям</button>
+        <button class="nav-button" onclick="showSection('teachers')">Студентам</button>
+    </div>
+
+    <div class="info-card" id="infoCard">
+        <div>
+            <div class="info-illustration">
+                <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+                    <ellipse cx="60" cy="100" rx="50" ry="10" fill="#E8F4FD"/>
+                    <rect x="30" y="40" width="60" height="70" rx="8" fill="#2C3E8C"/>
+                    <circle cx="60" cy="30" r="12" fill="white"/>
+                    <rect x="45" y="38" width="30" height="3" fill="white"/>
+                    <rect x="40" y="55" width="40" height="2" fill="#5A7BC7"/>
+                    <rect x="40" y="62" width="35" height="2" fill="#5A7BC7"/>
+                    <rect x="40" y="69" width="38" height="2" fill="#5A7BC7"/>
+                    <circle cx="25" cy="70" r="15" fill="#FF6B6B"/>
+                    <path d="M25 65 L25 75 M20 70 L30 70" stroke="white" stroke-width="2"/>
+                </svg>
+            </div>
+            <div class="info-content">
+                <h3 class="info-title" id="infoTitle">Инструкция по работе с дневником для Преподавателей</h3>
+                <p class="info-text" id="infoText">
+                    Электронный классный журнал для школы — это новейшая система учета успеваемости для школ и других учебных заведений. Прекрасный инструмент для администрации и учителей, который облегчает их каждодневную бумажную рутину, а электронный дневник школьника удобный помощник для родителей, чтобы контролировать успехи своего ребенка в учебе и быть на связи со школой. 
+                </p>
+                <a href="#" class="info-link">Скачать инструкцию</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <h2 class="login-title">Вход в систему</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Логин</label>
+                    <input type="text" class="form-input" id="username" placeholder="Введите логин" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Пароль</label>
+                    <input type="password" class="form-input" id="password" placeholder="Введите пароль" required>
+                </div>
+
+                <!-- ДОБАВЛЕНЫ СООБЩЕНИЯ ОБ ОШИБКЕ И УСПЕХЕ -->
+                <div class="error-message" id="errorMessage">
+                    Неверный логин или пароль
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    Вход выполнен успешно!
+                </div>
+
+                <button type="submit" class="login-button">Войти</button>
+
+                <div class="login-footer">
+                    <a href="registration.html">Регистрация</a>
+                    <a href="forgot-password.html">Забыли пароль?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дневник - Образовательная платформа ПГУ</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/styles_for_main.css">
+</head>
+<body>
+    <div id="secretImage"></div>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo"></div>
+            <div class="header-title">
+                <h1>Образовательная платформа</h1>
+                <p>ПГУ</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="school-header">
+        <span>Рыбницкий филиал ГОУ "ПГУ им. Т.Г.Шевченко"</span>
+        <div style="display: flex; align-items: center;">
+            <div class="nav-tabs">
+                <a href="main.html" class="nav-tab active">Расписание занятий</a>
+                <a href="progress.html" class="nav-tab">Успеваемость</a>
+                <a href="attendance.html" class="nav-tab">Посещаемость</a>
+                <a href="portfolio.html" class="nav-tab">Портфолио</a>
+                <a href="planning.html" class="nav-tab">Планирование</a>
+            </div>
+            <button class="logout-button" onclick="logout()" style="margin-left: 30px;">Выйти</button>
+        </div>
+    </div>
+
+    <div class="diary-container">
+        
+        <!-- Навигация по неделям -->
+        <div class="week-navigation">
+            <a class="week-arrow" href="#" onclick="changeWeek(-1); return false;">‹</a>
+            <span class="week-title" id="weekTitle">текущая неделя</span>
+            <a class="week-arrow" href="#" onclick="changeWeek(1); return false;">›</a>
+            
+            <!-- Кнопка календаря и input для выбора даты -->
+            <div class="calendar-container">
+                <button id="calendarButton" class="calendar-button" title="Выбрать дату">
+                    📅
+                </button>
+                <input type="date" id="weekPicker" class="week-picker" style="display: none;">
+            </div>
+        </div>
+        
+        <!-- Понедельник -->
+        <h4 class="day-title" data-day="0">Понедельник, 27.10</h4>
+        <ul class="pairs-list">
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">1</span>
+                    <span class="pair-time-range">8:00-9:30</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Высшая математика</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Практика</span>
+                        <span class="pair-room">Аудитория: 25А</span>
+                    </div>
+                    <div class="homework">Без задания</div>
+                    <div class="topic" data-topic-index="0">Тема занятия: Простые и составные числа</div>
+                </div>
+            </li>
+            
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">2</span>
+                    <span class="pair-time-range">9:40-11:10</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Программирование</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Лекция</span>
+                        <span class="pair-room">Аудитория: 26А</span>
+                    </div>
+                    <div class="homework">Учить слова упр 3 стр 65 (пункт А и Б)</div>
+                    <div class="topic" data-topic-index="1">Тема занятия: Даты в английском языке</div>
+                </div>
+            </li>
+            
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">3</span>
+                    <span class="pair-time-range">11:25-12:55</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Программирование</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Лабораторная работа</span>
+                        <span class="pair-room">Аудитория: 26А</span>
+                    </div>
+                    <div class="homework">Стр. 119-121, выучить отрывок наизусть</div>
+                    <div class="topic" data-topic-index="2">Тема занятия: А. С. Пушкин. «Сказка о мёртвой царевне и о семи богатырях»</div>
+                </div>
+            </li>
+        </ul>
+        
+        <!-- Вторник -->
+        <h4 class="day-title" data-day="1">Вторник, 28.10</h4>
+        <ul class="pairs-list">
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">1</span>
+                    <span class="pair-time-range">8:00-9:30</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Иностранный язык</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Практика</span>
+                        <span class="pair-room">Аудитория: 1Б</span>
+                    </div>
+                    <div class="homework">Подготовить доклад о законах Ньютона</div>
+                    <div class="topic" data-topic-index="3">Тема занятия: Законы сохранения в механике</div>
+                </div>
+            </li>
+            
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">2</span>
+                    <span class="pair-time-range">9:40-11:10</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Основы российской государственности</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Лекция</span>
+                        <span class="pair-room">Аудитория: 13Ж</span>
+                    </div>
+                    <div class="homework">Решить задачи на стр. 78-79</div>
+                    <div class="topic" data-topic-index="4">Тема занятия: Органические соединения</div>
+                </div>
+            </li>
+            
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">3</span>
+                    <span class="pair-time-range">11:25-12:55</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">История России</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Лекция</span>
+                        <span class="pair-room">Аудитория: 13Ж</span>
+                    </div>
+                    <div class="homework">Подготовиться к тесту по Древнему Риму</div>
+                    <div class="topic" data-topic-index="5">Тема занятия: Римская империя в I-II веках</div>
+                </div>
+            </li>
+        </ul>
+        
+        <!-- Среда -->
+        <h4 class="day-title" data-day="2">Среда, 29.10</h4>
+        <ul class="pairs-list">
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">1</span>
+                    <span class="pair-time-range">8:00-9:30</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Иностранный язык</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Практика</span>
+                        <span class="pair-room">Аудитория: 307А</span>
+                    </div>
+                    <div class="homework">Решить уравнения стр. 104 №5-10</div>
+                    <div class="topic" data-topic-index="6">Тема занятия: Квадратные уравнения</div>
+                </div>
+            </li>
+            
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">2</span>
+                    <span class="pair-time-range">9:40-11:10</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Основы российской государственности</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Практика</span>
+                        <span class="pair-room">Аудитория: 13Ж</span>
+                    </div>
+                    <div class="homework">Доказать теорему Пифагора</div>
+                    <div class="topic" data-topic-index="7">Тема занятия: Теорема Пифагора и ее применение</div>
+                </div>
+            </li>
+            
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">3</span>
+                    <span class="pair-time-range">11:25-12:55</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Введение в профессиональную деятельность</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Практика</span>
+                        <span class="pair-room">Аудитория: 26А</span>
+                    </div>
+                    <div class="homework">Написать программу на Python</div>
+                    <div class="topic" data-topic-index="8">Тема занятия: Основы программирования</div>
+                </div>
+            </li>
+        </ul>
+        
+        <!-- Четверг -->
+        <h4 class="day-title" data-day="3">Четверг, 30.10</h4>
+        <ul class="pairs-list">
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">1</span>
+                    <span class="pair-time-range">8:00-9:30</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">История России</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Лекция</span>
+                        <span class="pair-room">Аудитория: 13Ж</span>
+                    </div>
+                    <div class="homework">Прочитать "Герой нашего времени"</div>
+                    <div class="topic" data-topic-index="9">Тема занятия: Творчество М.Ю. Лермонтова</div>
+                </div>
+            </li>
+            
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">2</span>
+                    <span class="pair-time-range">9:40-11:10</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Физическая культура и спорт</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Практика</span>
+                        <span class="pair-room">Аудитория: 13А</span>
+                    </div>
+                    <div class="homework">Подготовить презентацию о странах Европы</div>
+                    <div class="topic" data-topic-index="10">Тема занятия: Физическая география Европы</div>
+                </div>
+            </li>
+            
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">3</span>
+                    <span class="pair-time-range">11:25-12:55</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Высшая математика</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Практика</span>
+                        <span class="pair-room">Аудитория: 25А</span>
+                    </div>
+                    <div class="homework">Составить диалог на тему "Путешествия"</div>
+                    <div class="topic" data-topic-index="11">Тема занятия: Времена года и погода</div>
+                </div>
+            </li>
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">4</span>
+                    <span class="pair-time-range">13:05-14:35</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Украинский язык</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Практика</span>
+                        <span class="pair-room">Аудитория: 28А</span>
+                    </div>
+                    <div class="homework">Подготовить сообщение о классической музыке</div>
+                    <div class="topic" data-topic-index="12">Тема занятия: Музыкальные жанры</div>
+                </div>
+            </li>
+        </ul>
+        
+        <!-- Пятница -->
+        <h4 class="day-title" data-day="4">Пятница, 31.10</h4>
+        <ul class="pairs-list">
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">1</span>
+                    <span class="pair-time-range">8:00-9:30</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">История России</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Практика</span>
+                        <span class="pair-room">Аудитория: 13Ж</span>
+                    </div>
+                    <div class="homework">Лабораторная работа №3</div>
+                    <div class="topic" data-topic-index="13">Тема занятия: Электрические явления</div>
+                </div>
+            </li>
+            
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">2</span>
+                    <span class="pair-time-range">9:40-11:10</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Информатика</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Лекция</span>
+                        <span class="pair-room">Аудитория: 23А</span>
+                    </div>
+                    <div class="homework">Подготовить отчет по практической работе</div>
+                    <div class="topic" data-topic-index="14">Тема занятия: Неорганические соединения</div>
+                </div>
+            </li>
+            
+            <li class="pair-item">
+                <div class="pair-time">
+                    <span class="pair-number">3</span>
+                    <span class="pair-time-range">11:25-12:55</span>
+                </div>
+                <div class="pair-info">
+                    <div class="subject-name">Информатика</div>
+                    <div class="pair-details">
+                        <span class="pair-type">Лабораторная работа</span>
+                        <span class="pair-room">Аудитория: 26А</span>
+                    </div>
+                    <div class="homework">Без задания</div>
+                    <div class="topic" data-topic-index="15">Тема занятия: Спортивные игры</div>
+                </div>
+            </li>
+        </ul>
+        
+    <script src="js/scripts_for_main.js"></script>
+</body>
+</html>
